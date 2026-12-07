@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — COCHA STORE</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fafafa;
+      color: #141414;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #cd4e4e;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      color: #141414;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #141414;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      opacity: 0.65;
+    }
+
+    /* Main Layout */
+    .contact-wrapper {
+      max-width: 1000px;
+      margin: 3.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: #555;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #d4d4d4;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fafafa;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #141414;
+      background: #ffffff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: #141414;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background: #333333;
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      background: #e8f5e9;
+      border: 1px solid #0ad93e;
+      color: #141414;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* Store Info Box */
+    .info-box {
+      background: #141414;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 2rem;
+      height: fit-content;
+    }
+
+    .info-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-item {
+      margin-bottom: 1.2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #aaaaaa;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">COCHA STORE</a>
+    <nav>
+      <a href="index.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="contact-wrapper">
+    <!-- Contact Form -->
+    <section class="card">
+      <h1>Get in Touch</h1>
+      <p class="subtitle">Have a question about sizing, orders, or stock? Send us a message below.</p>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Topic</label>
+          <select id="topic">
+            <option>Order Question</option>
+            <option>Sizing &amp; Fit Help</option>
+            <option>Returns &amp; Exchanges</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message</button>
+        <div class="success-msg" id="successMsg"></div>
+      </form>
+    </section>
+
+    <!-- Store Info -->
+    <aside class="info-box">
+      <h2>Store Details</h2>
+
+      <div class="info-item">
+        <span class="info-label">Email</span>
+        <span>hello@cochastore.com</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Phone / WhatsApp</span>
+        <span>+255 700 000 000</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Location</span>
+        <span>123 Fashion Street, Dar es Salaam</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Opening Hours</span>
+        <span>Mon – Sat: 9:00 AM – 8:00 PM</span>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const msgBox = document.getElementById("successMsg");
+
+      msgBox.style.display = "block";
+      msgBox.textContent = `Thanks, ${name}! Your message has been received. We'll reply soon.`;
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
